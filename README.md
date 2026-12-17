@@ -3,11 +3,25 @@
 Small projects I built while studying Computer Science at King Khalid University.
 I kept each project simple and close to the subjects I was studying at the time.
 
-## Projects
+## Year 1
+- Grade Calculator (Programming Fundamentals, Python)
 
-- `year-1` - Grade Calculator (Programming Fundamentals, Python)
-- `year-2` - Student Records Manager (Object-Oriented Programming and Data Structures)
-- `year-3` - Library Database (Database Systems, SQL)
-- `year-4` - Study Hours Predictor (Artificial Intelligence / Machine Learning basics)
+## Year 2
+- Student Records Manager (OOP and Data Structures)
+- Task Stack (Data Structures)
+- Sorting Algorithms (Algorithms)
 
-Each folder has its own README with how to run it.
+## Year 3
+- Library Database (Database Systems, SQL)
+- Personal Portfolio Page (Web Development, HTML and CSS)
+- CPU Scheduling (Operating Systems)
+- Subnet Calculator (Computer Networks)
+
+## Year 4
+My main focus this year is my graduation project,
+[NeuroSense](https://github.com/RamaAlhefdiAI/neurosense).
+These are smaller projects from fourth year subjects:
+- Study Hours Predictor (Machine Learning basics)
+- K-Means Clustering (Data Mining)
+- Password Strength Checker (Information Security)
+- Clinic Appointments (Software Engineering)
