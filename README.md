@@ -10,6 +10,7 @@ I kept each project simple and close to the subjects I was studying at the time.
 - Student Records Manager (OOP and Data Structures)
 - Task Stack (Data Structures)
 - Sorting Algorithms (Algorithms)
+- Expense Tracker (files and lists practice)
 
 ## Year 3
 - Library Database (Database Systems, SQL)
@@ -25,3 +26,4 @@ These are smaller projects from fourth year subjects:
 - K-Means Clustering (Data Mining)
 - Password Strength Checker (Information Security)
 - Clinic Appointments (Software Engineering)
+- Tic Tac Toe with Minimax (Artificial Intelligence)
