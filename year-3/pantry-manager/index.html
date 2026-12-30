@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Home Pantry Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <h1 id="title">Smart Home Pantry Manager</h1>
+        <p id="subtitle" class="subtitle">Track expiry dates, spot low stock, and pick meals from what you already have.</p>
+      </div>
+      <button type="button" id="lang-btn" class="btn btn-outline">العربية</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" aria-label="Pantry summary">
+      <div class="stat stat-blue">
+        <span class="stat-num" id="stat-total">0</span>
+        <span class="stat-label" id="lbl-stat-total">Items in pantry</span>
+      </div>
+      <div class="stat stat-rose">
+        <span class="stat-num" id="stat-expiring">0</span>
+        <span class="stat-label" id="lbl-stat-expiring">Expiring or expired</span>
+      </div>
+      <div class="stat stat-peach">
+        <span class="stat-num" id="stat-low">0</span>
+        <span class="stat-label" id="lbl-stat-low">Low stock</span>
+      </div>
+      <div class="stat stat-mint">
+        <span class="stat-num" id="stat-meals">0</span>
+        <span class="stat-label" id="lbl-stat-meals">Meals ready now</span>
+      </div>
+    </section>
+
+    <p id="feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+
+    <nav class="tabs" aria-label="Sections">
+      <button type="button" class="tab active" data-tab="pantry" id="tab-pantry">Pantry</button>
+      <button type="button" class="tab" data-tab="shopping" id="tab-shopping">Shopping List</button>
+      <button type="button" class="tab" data-tab="meals" id="tab-meals">Meal Ideas</button>
+    </nav>
+
+    <section id="panel-pantry" class="panel">
+      <div class="card">
+        <h2 id="form-heading">Add pantry item</h2>
+        <form id="item-form" novalidate>
+          <input type="hidden" id="edit-id">
+          <div class="form-grid">
+            <div class="field field-wide">
+              <label for="item-name" id="lbl-name">Item name</label>
+              <input type="text" id="item-name" maxlength="60" placeholder="e.g. Milk, Eggs, Spinach" required>
+            </div>
+            <div class="field">
+              <label for="item-category" id="lbl-category">Category</label>
+              <select id="item-category"></select>
+            </div>
+            <div class="field">
+              <label for="item-expiry" id="lbl-expiry">Expiry date</label>
+              <input type="date" id="item-expiry">
+            </div>
+            <div class="field">
+              <label for="item-qty" id="lbl-qty">Quantity</label>
+              <input type="number" id="item-qty" min="0" step="0.5" value="1" required>
+            </div>
+            <div class="field">
+              <label for="item-unit" id="lbl-unit">Unit</label>
+              <select id="item-unit"></select>
+            </div>
+            <div class="field">
+              <label for="item-min" id="lbl-min">Min stock</label>
+              <input type="number" id="item-min" min="0" step="0.5" value="1" required>
+            </div>
+            <div class="field field-actions">
+              <button type="submit" id="submit-btn" class="btn btn-primary">Add item</button>
+              <button type="button" id="cancel-edit-btn" class="btn btn-ghost" hidden>Cancel edit</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <label for="search-input" class="sr-only" id="lbl-search">Search items</label>
+          <input type="search" id="search-input" placeholder="Search pantry...">
+        </div>
+        <select id="filter-category" aria-label="Filter by category"></select>
+        <select id="filter-status" aria-label="Filter by status"></select>
+        <select id="sort-by" aria-label="Sort items"></select>
+      </div>
+
+      <div id="pantry-list" class="item-list" aria-live="polite"></div>
+
+      <div class="footer-actions">
+        <button type="button" id="reset-demo-btn" class="btn btn-ghost">Load sample data</button>
+        <button type="button" id="clear-all-btn" class="btn btn-danger-ghost">Clear pantry</button>
+      </div>
+    </section>
+
+    <section id="panel-shopping" class="panel" hidden>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="shopping-heading">Shopping list</h2>
+            <p class="muted" id="shopping-note">Low-stock and expired items are added here automatically.</p>
+          </div>
+          <button type="button" id="copy-list-btn" class="btn btn-outline">Copy list</button>
+        </div>
+
+        <form id="manual-form" class="inline-form" novalidate>
+          <label for="manual-item" class="sr-only" id="lbl-manual">Extra item</label>
+          <input type="text" id="manual-item" maxlength="60" placeholder="Add an extra item (e.g. Olive oil)">
+          <button type="submit" id="manual-add-btn" class="btn btn-primary">Add</button>
+        </form>
+
+        <h3 class="subhead" id="auto-heading">Auto-suggested from pantry</h3>
+        <ul id="auto-shopping-list" class="shop-list"></ul>
+
+        <h3 class="subhead" id="manual-heading">Extra items</h3>
+        <ul id="manual-shopping-list" class="shop-list"></ul>
+      </div>
+    </section>
+
+    <section id="panel-meals" class="panel" hidden>
+      <div class="card">
+        <h2 id="meals-heading">Meal ideas from your pantry</h2>
+        <p class="muted" id="meals-note">Simple rule-based ingredient matching runs locally in your browser — no external API or AI call. Recipes that use expiring items appear first.</p>
+      </div>
+      <div id="meal-list" class="meal-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p id="footer-text">Saved locally in your browser (localStorage). Built with plain HTML, CSS, and JavaScript.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

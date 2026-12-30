@@ -14,7 +14,8 @@ Small coursework scripts and exercises from my Computer Science degree at King K
 ## [Year 3](year-3/)
 - `library.sql` — Library Database schema and sample queries (Database Systems, SQL)
 - `web-portfolio/index.html` — Personal Portfolio Page (Web Development, HTML & CSS)
-- `cpu_scheduling.py` — FCFS, SJF & Round Robin waiting time demo (Operating Systems)
+- `pantry-manager/` — Smart Home Pantry Manager (HTML, CSS & JavaScript; expiry alerts, low-stock list, meal ideas, EN/AR)
+- `cpu_scheduling.py` — FCFS & SJF waiting time demo (Operating Systems)
 - `subnet_calculator.py` — IPv4 Subnet Calculator (Computer Networks)
 
 ## [Year 4](year-4/)
@@ -35,7 +36,7 @@ My main project this year is my graduation project idea/prototype, [NeuroSense](
 
 - **[السنة الأولى](year-1/):** حاسبة المعدل والتقدير (`grade_calculator.py`).
 - **[السنة الثانية](year-2/):** إدارة سجلات الطلاب (`student_records.py`)، مكدس المهام (`task_stack.py`)، مقارنة خوارزميات الترتيب (`sorting.py`)، متتبع المصاريف بملف CSV (`expense_tracker.py`).
-- **[السنة الثالثة](year-3/):** قاعدة بيانات مكتبة (`library.sql`)، صفحة تعريفية بسيطة (`web-portfolio/index.html`)، جدولة المعالج (`cpu_scheduling.py`)، حاسبة الشبكات الفرعية (`subnet_calculator.py`).
+- **[السنة الثالثة](year-3/):** قاعدة بيانات مكتبة (`library.sql`)، صفحة تعريفية بسيطة (`web-portfolio/index.html`)، مدير مؤونة المنزل الذكي (`pantry-manager/`)، جدولة المعالج (`cpu_scheduling.py`)، حاسبة الشبكات الفرعية (`subnet_calculator.py`).
 - **[السنة الرابعة](year-4/):** توقع الدرجات من ساعات المذاكرة (`study_hours_predictor.py`)، خوارزمية K-Means (`kmeans.py`)، فحص قوة كلمة المرور (`password_strength.py`)، حجز مواعيد عيادة (`clinic_appointments.py`)، لعبة X-O بخوارزمية Minimax (`tic_tac_toe.py`). مشروع التخرج الأولي موجود في [NeuroSense](https://github.com/RamaAlhefdiAI/neurosense).
 
 </div>
