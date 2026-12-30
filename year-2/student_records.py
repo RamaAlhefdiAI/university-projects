@@ -1,6 +1,5 @@
-# Student Records Manager
-# Second year project for OOP and Data Structures.
-# Students are stored in a list, and each student is an object.
+# Student Records Manager (Year 2 - OOP and Data Structures)
+# Stores Student objects in a list with basic add, search, remove, and top GPA methods.
 
 
 class Student:
@@ -18,7 +17,11 @@ class StudentRecords:
         self.students = []
 
     def add_student(self, student):
+        if self.search(student.student_id) is not None:
+            print(f"Student ID {student.student_id} already exists.")
+            return False
         self.students.append(student)
+        return True
 
     def search(self, student_id):
         for student in self.students:
@@ -48,6 +51,7 @@ if __name__ == "__main__":
     records.add_student(Student("44501", "Sara", 4.8))
     records.add_student(Student("44502", "Noura", 4.5))
     records.add_student(Student("44503", "Huda", 4.9))
+    records.add_student(Student("44501", "Duplicate Check", 4.0))
 
     print("All students:")
     records.show_all()

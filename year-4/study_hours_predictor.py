@@ -1,7 +1,5 @@
-# Study Hours Predictor
-# Fourth year project. A very simple linear regression written by hand
-# to predict a student's mark from the hours they study.
-# No libraries, just the maths we learned in class.
+# Study Hours Predictor (Year 4 - Machine Learning basics)
+# Simple linear regression written by hand without external libraries.
 
 # hours studied -> mark
 data = [
@@ -16,13 +14,18 @@ data = [
 ]
 
 
-def train(data):
-    n = len(data)
-    mean_x = sum(x for x, _ in data) / n
-    mean_y = sum(y for _, y in data) / n
+def train(dataset):
+    if len(dataset) < 2:
+        raise ValueError("Need at least 2 data points to fit a line.")
 
-    numerator = sum((x - mean_x) * (y - mean_y) for x, y in data)
-    denominator = sum((x - mean_x) ** 2 for x, _ in data)
+    n = len(dataset)
+    mean_x = sum(x for x, _ in dataset) / n
+    mean_y = sum(y for _, y in dataset) / n
+
+    numerator = sum((x - mean_x) * (y - mean_y) for x, y in dataset)
+    denominator = sum((x - mean_x) ** 2 for x, _ in dataset)
+    if denominator == 0:
+        raise ValueError("All x values are identical; cannot compute slope.")
 
     slope = numerator / denominator
     intercept = mean_y - slope * mean_x

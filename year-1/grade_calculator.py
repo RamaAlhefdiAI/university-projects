@@ -1,19 +1,31 @@
-# Grade Calculator
-# A small program from my first year programming course.
-# It takes subject marks and prints the average and the letter grade.
+# Grade Calculator (Year 1 - Programming Fundamentals)
+# Reads subject names and marks out of 100, then prints the average and letter grade.
 
 
 def letter_grade(average):
     if average >= 90:
         return "A"
-    elif average >= 80:
+    if average >= 80:
         return "B"
-    elif average >= 70:
+    if average >= 70:
         return "C"
-    elif average >= 60:
+    if average >= 60:
         return "D"
-    else:
-        return "F"
+    return "F"
+
+
+def read_mark():
+    while True:
+        raw = input("Mark out of 100: ").strip()
+        try:
+            mark = float(raw)
+        except ValueError:
+            print("Please enter a number.")
+            continue
+
+        if 0 <= mark <= 100:
+            return mark
+        print("Mark must be between 0 and 100.")
 
 
 def main():
@@ -24,19 +36,21 @@ def main():
         name = input("Subject name: ").strip()
         if name.lower() == "done":
             break
-        mark = float(input("Mark out of 100: "))
+        if not name:
+            print("Subject name cannot be empty.")
+            continue
+        mark = read_mark()
         subjects.append((name, mark))
 
     if not subjects:
         print("No subjects entered.")
         return
 
-    total = sum(mark for _, mark in subjects)
-    average = total / len(subjects)
+    average = sum(mark for _, mark in subjects) / len(subjects)
 
     print("\n--- Result ---")
     for name, mark in subjects:
-        print(f"{name}: {mark}")
+        print(f"{name}: {mark:g}")
     print(f"Average: {average:.2f}")
     print(f"Grade: {letter_grade(average)}")
 

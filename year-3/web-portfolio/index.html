@@ -2,13 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rama Alhefdi - Portfolio</title>
 <style>
-  body { font-family: Arial, sans-serif; margin: 0; background: #f7f7f7; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; margin: 0; background: #f7f7f7; color: #222; }
   header { background: #1d4e89; color: white; padding: 40px 20px; text-align: center; }
-  section { max-width: 700px; margin: 24px auto; background: white;
-            padding: 20px 28px; border-radius: 10px; }
-  h2 { color: #1d4e89; }
+  main { padding: 0 16px 24px; }
+  section {
+    max-width: 700px;
+    margin: 24px auto;
+    background: white;
+    padding: 20px 28px;
+    border-radius: 10px;
+  }
+  h2 { color: #1d4e89; margin-top: 0; }
+  p, li { line-height: 1.6; }
 </style>
 </head>
 <body>
@@ -17,29 +26,31 @@
   <p>Computer Science student at King Khalid University</p>
 </header>
 
-<section>
-  <h2>About me</h2>
-  <p>I am interested in artificial intelligence and building simple,
-     useful programs. I am an AI coordinator with Google Developer
-     Group on Campus in Abha.</p>
-</section>
+<main>
+  <section>
+    <h2>About me</h2>
+    <p>I am interested in artificial intelligence and building simple,
+       useful programs. I am an AI coordinator with Google Developer
+       Group on Campus in Abha.</p>
+  </section>
 
-<section>
-  <h2>Skills</h2>
-  <ul>
-    <li>Python</li>
-    <li>SQL</li>
-    <li>HTML and CSS</li>
-    <li>Design</li>
-  </ul>
-</section>
+  <section>
+    <h2>Skills</h2>
+    <ul>
+      <li>Python</li>
+      <li>SQL</li>
+      <li>HTML and CSS</li>
+      <li>Design</li>
+    </ul>
+  </section>
 
-<section>
-  <h2>Projects</h2>
-  <ul>
-    <li>Smart Home Pantry Manager</li>
-    <li>NeuroSense - graduation project</li>
-  </ul>
-</section>
+  <section>
+    <h2>Projects</h2>
+    <ul>
+      <li>Smart Home Pantry Manager</li>
+      <li>NeuroSense - graduation project (prototype stage)</li>
+    </ul>
+  </section>
+</main>
 </body>
 </html>
