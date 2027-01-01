@@ -31,13 +31,21 @@ def add_expense(path=FILE):
     print("Saved.")
 
 
+def category_totals(rows):
+    """rows: list of (item, amount, category). Returns {category: total}."""
+    totals = {}
+    for _, amount, category in rows:
+        totals[category] = totals.get(category, 0.0) + amount
+    return totals
+
+
 def show_expenses(path=FILE):
     if not os.path.exists(path):
         print("No expenses yet.")
         return
 
     total = 0.0
-    shown = 0
+    rows = []
     with open(path, newline="", encoding="utf-8") as f:
         for row in csv.reader(f):
             # skip blank or incomplete rows
@@ -49,12 +57,18 @@ def show_expenses(path=FILE):
                 continue
             print(f"{row[0]} - {amount:.2f} SAR ({row[2]})")
             total += amount
-            shown += 1
+            rows.append((row[0], amount, row[2]))
 
-    if shown == 0:
+    if not rows:
         print("No valid expenses found.")
         return
     print(f"Total: {total:.2f} SAR")
+
+    print("\nBy category:")
+    for category, subtotal in sorted(category_totals(rows).items(),
+                                     key=lambda pair: pair[1], reverse=True):
+        share = subtotal / total * 100 if total else 0
+        print(f"  {category}: {subtotal:.2f} SAR ({share:.0f}%)")
 
 
 def main():
