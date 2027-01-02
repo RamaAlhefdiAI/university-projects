@@ -28,11 +28,20 @@ def check(password):
     else:
         tips.append("Add a symbol like @ or #")
 
+    common = ["password", "123456", "12345678", "qwerty", "letmein"]
+    lowered = password.lower()
+    repeated = len(set(password)) == 1 and len(password) > 1
+    sequence = any(s in lowered for s in ["1234", "abcd", "qwerty"])
+    if lowered in common or repeated or sequence:
+        # A familiar pattern is easy to guess even if it looks long.
+        score = min(score, 1)
+        tips.append("Avoid common words and simple sequences like 1234")
+
     levels = ["Very weak", "Weak", "Fair", "Good", "Strong"]
     return levels[score], tips
 
 
 if __name__ == "__main__":
-    for password in ["123456", "rama2026", "Rama@2026!"]:
+    for password in ["123456", "rama2026", "Rama@2026!", "Abcd1234!"]:
         level, tips = check(password)
         print(password, "->", level, tips)
